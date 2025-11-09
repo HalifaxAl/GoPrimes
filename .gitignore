@@ -1,0 +1,18 @@
+bin/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Go build files
+*.test
+
+# Editor files
+.vscode/
+*.swp
+
+# Dependency directories
+vendor/
+
+# OS files
+.DS_Store
