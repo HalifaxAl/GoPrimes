@@ -5,21 +5,45 @@ import (
     "testing"
 )
 
-func TestFindFirst25Primes(t *testing.T) {
-    want := []string{"2","3","5","7","11","13","17","19","23","29","31","37","41","43","47","53","59","61","67","71","73","79","83","89","97"}
-
-    primesList, err := FindPrimes(25)
-    if err != nil {
-        t.Fatalf("unexpected error: %v", err)
+func TestFindPrimesVariousCounts(t *testing.T) {
+    cases := []struct {
+        count int
+        want []string
+    }{
+        {1, []string{"2"}},
+        {5, []string{"2","3","5","7","11"}},
+        {10, []string{"2","3","5","7","11","13","17","19","23","29"}},
+        {25, []string{"2","3","5","7","11","13","17","19","23","29","31","37","41","43","47","53","59","61","67","71","73","79","83","89","97"}},
     }
-    if len(primesList) != 25 {
-        t.Fatalf("expected 25 primes, got %d", len(primesList))
-    }
-
-    for i, p := range primesList {
-        if p.String() != want[i] {
-            t.Fatalf("prime[%d] = %s, want %s", i, p.String(), want[i])
+    for _, tc := range cases {
+        primesList, err := FindPrimes(tc.count)
+        if err != nil {
+            t.Fatalf("unexpected error: %v", err)
         }
+        if len(primesList) != tc.count {
+            t.Fatalf("expected %d primes, got %d", tc.count, len(primesList))
+        }
+        for i, p := range primesList {
+            if p.String() != tc.want[i] {
+                t.Fatalf("prime[%d] = %s, want %s", i, p.String(), tc.want[i])
+            }
+        }
+    }
+}
+func TestFindPrimesZeroOrNegative(t *testing.T) {
+    primesList, err := FindPrimes(0)
+    if err != nil {
+        t.Fatalf("expected nil error for zero, got %v", err)
+    }
+    if len(primesList) != 0 {
+        t.Fatalf("expected 0 primes for count=0, got %d", len(primesList))
+    }
+    primesList, err = FindPrimes(-5)
+    if err != nil {
+        t.Fatalf("expected nil error for negative, got %v", err)
+    }
+    if len(primesList) != 0 {
+        t.Fatalf("expected 0 primes for count=-5, got %d", len(primesList))
     }
 }
 
