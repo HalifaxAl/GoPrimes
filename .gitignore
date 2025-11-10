@@ -6,6 +6,7 @@ bin/
 
 # Go build files
 *.test
+primes_output.txt
 
 # Editor files
 .vscode/
